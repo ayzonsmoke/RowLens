@@ -1,0 +1,5 @@
+order_id,customer,status,total
+1001,Avery,Paid,45.00
+1002,Sam,Pending,89.00
+1003,Ali,Paid,32.00
+1004,Jo,Pending,20.00
