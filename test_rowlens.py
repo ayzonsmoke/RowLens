@@ -43,7 +43,7 @@ class ComparisonTests(unittest.TestCase):
         self.assertEqual(result["changes"][0]["key"], {"id": "1", "x": "A"})
 
     def test_strings(self):
-        self.b.write_text('id,x\n01,"a,b\nc"\n1,')
+        self.b.write_text('id,x\n01,"a,b\nc"\n1,', newline='')
         changes = rowlens.compare(self.a, self.b, ["id"])["changes"]
         self.assertEqual(changes[0]["fields"]["x"]["after"], "a,b\nc")
         self.assertEqual(changes[1]["fields"]["x"]["after"], "")

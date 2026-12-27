@@ -1,5 +1,9 @@
 # RowLens
 
+[**Explore the interactive sample report**](https://ayzonsmoke.github.io/RowLens/)
+
+[![Order changes in the RowLens sample comparison](docs/social.jpg)](https://ayzonsmoke.github.io/RowLens/)
+
 **Find what changed between two CSV exports, even when rows and columns move.**
 
 Compare yesterday's orders with today's, check inventory after a migration, or review
@@ -62,3 +66,5 @@ python3 rowlens.py reference.csv actual.csv -k id --check
 
 Run `python3 -m unittest -v`. Include a small synthetic CSV example with bug reports.
 See the [roadmap](ROADMAP.md) for upcoming work.
+
+Run `python3 build_sample.py` to regenerate the GitHub Pages sample from the example CSV files.
