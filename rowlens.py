@@ -70,14 +70,14 @@ def cell(value):
         return '<span class="muted">—</span>'
     if not value:
         return '<i class="muted">empty</i>'
-    return escape(value)
+    return f'<span>{escape(value)}</span>'
 
 
 def report(result, before, after):
     rows = []
     for change in result["changes"]:
         kind = change["kind"]
-        key = "<br>".join(f"<small>{escape(k)}</small> {escape(v)}"
+        key = "<br>".join(f"<small>{escape(k)}</small> <span>{escape(v)}</span>"
                            for k, v in change["key"].items())
         fields = change["fields"]
         lines = [f'<tr><th>{escape(name)}</th><td>{cell(pair["before"])}</td>'
@@ -118,10 +118,12 @@ padding:3px 8px;border-radius:6px;margin-bottom:6px}.changed{background:#edeaff;
 <script>
 const search=document.querySelector('input'), filter=document.querySelector('select');
 function refresh(){
+ const query=search.value.toLowerCase();
  let count=0;
  for(const row of document.querySelectorAll('tbody')){
    row.hidden=(filter.value && row.dataset.kind!==filter.value) ||
-     !row.textContent.toLowerCase().includes(search.value.toLowerCase());
+     !Array.from(row.querySelectorAll('small, th, span:not(.muted)'))
+       .some(cell=>cell.textContent.toLowerCase().includes(query));
    if(!row.hidden) count++;
  }
  document.querySelector('output').textContent=count+' matching records';

@@ -66,6 +66,14 @@ class ComparisonTests(unittest.TestCase):
         self.assertIn("&lt;script&gt;", page)
         self.assertNotIn("<script>alert", page)
 
+    def test_report_separates_searchable_values(self):
+        self.a.write_text("id,qty\n42,1")
+        self.b.write_text("id,qty\n42,23")
+        self.assertEqual(self.run_cli("--html", str(self.out))[0], 0)
+        page = self.out.read_text(encoding="utf8")
+        self.assertIn("<small>id</small> <span>42</span>", page)
+        self.assertIn("<th>qty</th><td><span>1</span></td><td><span>23</span></td>", page)
+
     def test_no_overwrite(self):
         original = self.a.read_bytes()
         with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as caught:
