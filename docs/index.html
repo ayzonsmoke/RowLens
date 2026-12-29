@@ -77,10 +77,11 @@ Object.keys(labels).forEach((kind,index)=>{
 function refresh(){
   document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.className===active)));
   table.querySelectorAll('tbody').forEach(el=>el.remove());
+  const query=search.value.trim().toLowerCase();
   let count=0;
   for(const {id,kind,fields,values} of data){
     if(active!=='all' && active!==kind)continue;
-    if(![id,kind,...values,...Object.keys(fields)].join(' ').toLowerCase().includes(search.value.trim().toLowerCase()))continue;
+    if(![id,kind,...values,...Object.keys(fields)].some(value=>value.toLowerCase().includes(query)))continue;
     count++;
     const group=table.createTBody();
     group.className=kind;
